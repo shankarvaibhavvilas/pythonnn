@@ -1,0 +1,18 @@
+import matplotlib.pyplot as plt
+import numpy as np
+days = np.arange(1, 8)
+apples = np.array([3, 4, 8, 9, 6, 7, 8])
+bananas = np.array([1, 2, 1, 3, 2, 4, 3])
+oranges = np.array([2, 1, 3, 2, 4, 1, 2])
+fig, axs = plt.subplots(1, 2, figsize=(10, 5))
+axs[0].stackplot(days, apples, bananas, oranges, labels=['Apples', 'Bananas', 'Oranges'])
+axs[0].set_title("Fruit Stack Plot Over a Week")
+axs[0].set_xlabel("Day")
+axs[0].set_ylabel("Quantity")
+axs[0].legend()
+axs[1].plot(days, apples, marker='o')
+axs[1].set_title("Line Plot: Apples Count")
+axs[1].set_xlabel("Day")
+axs[1].set_ylabel("Apples")
+plt.tight_layout()
+plt.show()
